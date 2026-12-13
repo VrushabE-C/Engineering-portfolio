@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vrushabhendra's Engineering Portfolio — Electronics and Communication Engineering, Robotics and Embedded Systems.">
+<title>Vrushabhendra | Engineering Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #070b16;
+    --card: #10182a;
+    --card2: #0c1424;
+    --blue: #328cff;
+    --cyan: #00e5ff;
+    --text: #edf4ff;
+    --muted: #9aabc4;
+    --border: rgba(111,161,255,.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(7,11,22,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 80% 40%, rgba(0,130,255,.15), transparent 45%),
+      radial-gradient(ellipse at 10% 80%, rgba(0,229,255,.08), transparent 40%);
+}
+
+.hero-content {
+    padding-top: 70px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 8vw, 78px);
+    line-height: 1.12;
+    max-width: 850px;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #328cff, #00e5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    color: #06101e;
+    background: linear-gradient(90deg, #328cff, #00e5ff);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(0,180,255,.2);
+}
+
+section {
+    padding: 100px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, var(--card), var(--card2));
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: rgba(0,229,255,.5);
+    transform: translateY(-5px);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-list strong {
+    color: var(--text);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.skill-card .icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background: rgba(50,140,255,.1);
+    color: #9bc9ff;
+    border: 1px solid rgba(50,140,255,.2);
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-number {
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.status {
+    display: inline-block;
+    font-size: 11px;
+    color: #ffd77b;
+    background: rgba(255,190,50,.1);
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin: 15px 0;
+}
+
+.project-card ul {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.project-card li {
+    margin: 6px 0;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.lab-card {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.lab-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.lab-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.lab-card p {
+    font-size: 12px;
+}
+
+.education-card {
+    max-width: 700px;
+    border-left: 3px solid var(--cyan);
+}
+
+.education-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.education-card .date {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.achievement-card {
+    max-width: 700px;
+}
+
+.achievement-card h3 {
+    margin-bottom: 10px;
+}
+
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.interest {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-box {
+    text-align: center;
+    padding: 50px 25px;
+    background:
+      radial-gradient(ellipse at center, rgba(0,140,255,.15), transparent 70%),
+      var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px auto 25px;
+    max-width: 500px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0b1221;
+        flex-direction: column;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 75px 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+    <a href="#home" class="logo">V<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#laboratory">Laboratory</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container hero-content reveal">
+
+    <div class="tag">ELECTRONICS & COMMUNICATION ENGINEERING</div>
+
+    <h1>
+        Hi, I'm <span class="gradient">Vrushabhendra.</span><br>
+        Exploring Technology.
+    </h1>
+
+    <p>
+        An Electronics and Communication Engineering student passionate
+        about robotics, embedded systems and electronics. I enjoy learning,
+        experimenting and turning ideas into practical projects.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2 class="section-title">A Little About Me</h2>
+    <p class="section-desc">
+        Learning today, building tomorrow.
+    </p>
+
+    <div class="about-grid">
+
+        <div class="card reveal">
+            <h3 style="margin-bottom:15px;">My Introduction</h3>
+            <p>
+                I am a first-year Electronics and Communication Engineering
+                student at KLE Technological University, Hubballi.
+                I am interested in understanding how technology works,
+                from electronic circuits and programming to microcontrollers
+                and robotic systems.
+                <br><br>
+                Through academic laboratory experiments and personal
+                projects, I am developing practical engineering skills
+                and exploring new technologies.
+                <br><br>
+                My current interests include robotics, embedded systems,
+                circuit design and hands-on experimentation.
+            </p>
+        </div>
+
+        <div class="card reveal">
+            <h3 style="margin-bottom:15px;">Education & Profile</h3>
+            <ul class="info-list">
+                <li><strong>Name:</strong> Vrushabhendra</li>
+                <li><strong>University:</strong> KLE Technological University</li>
+                <li><strong>Location:</strong> Hubballi, Karnataka</li>
+                <li><strong>Degree:</strong> Bachelor of Engineering</li>
+                <li><strong>Branch:</strong> Electronics & Communication</li>
+                <li><strong>Year:</strong> First Year</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#090f1c;">
+<div class="container">
+
+    <div class="section-label">02 / TECHNICAL SKILLS</div>
+    <h2 class="section-title">Tools & Technologies</h2>
+    <p class="section-desc">
+        Skills I'm developing through coursework, experimentation
+        and personal projects.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="card skill-card reveal">
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <div class="tags">
+                <span class="skill-tag">C Programming</span>
+                <span class="skill-tag">Python</span>
+            </div>
+        </div>
+
+        <div class="card skill-card reveal">
+            <div class="icon">⚡</div>
+            <h3>Electronics</h3>
+            <div class="tags">
+                <span class="skill-tag">Basic Electronics</span>
+                <span class="skill-tag">Circuit Fundamentals</span>
+                <span class="skill-tag">Digital Logic</span>
+            </div>
+        </div>
+
+        <div class="card skill-card reveal">
+            <div class="icon">🔧</div>
+            <h3>Development Tools</h3>
+            <div class="tags">
+                <span class="skill-tag">Arduino IDE</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Linux Commands</span>
+            </div>
+        </div>
+
+        <div class="card skill-card reveal">
+            <div class="icon">📐</div>
+            <h3>Design & Engineering</h3>
+            <div class="tags">
+                <span class="skill-tag">MATLAB</span>
+                <span class="skill-tag">Onshape 3D</span>
+                <span class="skill-tag">Linkage</span>
+            </div>
+        </div>
+
+        <div class="card skill-card reveal">
+            <div class="icon">🎨</div>
+            <h3>Creative Tools</h3>
+            <div class="tags">
+                <span class="skill-tag">Adobe Express</span>
+            </div>
+        </div>
+
+        <div class="card skill-card reveal">
+            <div class="icon">🤖</div>
+            <h3>Emerging Technology</h3>
+            <div class="tags">
+                <span class="skill-tag">AI Tools</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+
+    <div class="section-label">03 / PROJECTS</div>
+    <h2 class="section-title">What I'm Building</h2>
+    <p class="section-desc">
+        Exploring engineering concepts through practical projects.
+    </p>
+
+    <div class="projects-grid">
+
+        <div class="card project-card reveal">
+            <div class="project-number">01</div>
+            <h3>Biomimetic Butterfly Robot</h3>
+            <p>
+                A robotics project inspired by the natural wing movement
+                of butterflies. The goal is to explore biomimicry,
+                mechanical design and embedded control.
+            </p>
+
+            <span class="status">● In Progress</span>
+
+            <ul>
+                <li>ESP32-based control system</li>
+                <li>Two MG90S servo motors</li>
+                <li>Wireless mobile control concept</li>
+                <li>Lightweight wing and frame design</li>
+            </ul>
+
+            <div class="tags" style="margin-top:20px;">
+                <span class="skill-tag">Robotics</span>
+                <span class="skill-tag">ESP32</span>
+                <span class="skill-tag">Embedded Systems</span>
+            </div>
+        </div>
+
+        <div class="card project-card reveal">
+            <div class="project-number">02</div>
+            <h3>Electronics Laboratory Experiments</h3>
+            <p>
+                Academic practical work involving fundamental
+                electronics concepts, circuit analysis and
+                experimental observations.
+            </p>
+
+            <span class="status">● Academic Work</span>
+
+            <ul>
+                <li>NTC Thermistor</li>
+                <li>RC Circuit</li>
+                <li>PN Junction Diode</li>
+                <li>Logic Gates</li>
+            </ul>
+
+            <div class="tags" style="margin-top:20px;">
+                <span class="skill-tag">Electronics</span>
+                <span class="skill-tag">Circuit Analysis</span>
+                <span class="skill-tag">Laboratory</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- LABORATORY -->
+<section id="laboratory" style="background:#090f1c;">
+<div class="container">
+
+    <div class="section-label">04 / LABORATORY</div>
+    <h2 class="section-title">Laboratory Work</h2>
+    <p class="section-desc">
+        Practical experiments supporting my understanding of
+        electronics and electrical engineering fundamentals.
+    </p>
+
+    <div class="lab-grid">
+
+        <div class="card lab-card reveal">
+            <div class="lab-icon">🌡️</div>
+            <h3>NTC Thermistor</h3>
+            <p>Temperature and resistance characteristics.</p>
+        </div>
+
+        <div class="card lab-card reveal">
+            <div class="lab-icon">🔋</div>
+            <h3>RC Circuit</h3>
+            <p>Capacitor charging and discharging.</p>
+        </div>
+
+        <div class="card lab-card reveal">
+            <div class="lab-icon">🔌</div>
+            <h3>PN Junction Diode</h3>
+            <p>Diode characteristics and behaviour.</p>
+        </div>
+
+        <div class="card lab-card reveal">
+            <div class="lab-icon">⚙️</div>
+            <h3>Logic Gates</h3>
+            <p>Fundamentals of digital logic.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+
+    <div class="section-label">05 / EDUCATION</div>
+    <h2 class="section-title">Academic Journey</h2>
+
+    <div class="card education-card reveal">
+        <h3>KLE Technological University</h3>
+        <p>Hubballi, Karnataka</p>
+        <p>Bachelor of Engineering (B.E.)</p>
+        <p>Electronics and Communication Engineering</p>
+        <div class="date">FIRST YEAR · CURRENTLY PURSUING</div>
+    </div>
+
+</div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="background:#090f1c;">
+<div class="container">
+
+    <div class="section-label">06 / ACHIEVEMENTS & INTERESTS</div>
+    <h2 class="section-title">Beyond Academics</h2>
+    <p class="section-desc">
+        Learning, participating and exploring interests beyond the classroom.
+    </p>
+
+    <div class="card achievement-card reveal">
+        <div class="project-number">🏆</div>
+        <h3>Technical Workshops</h3>
+        <p>
+            Participation in technical workshops and continued
+            learning through practical exposure.
+            Individual certificates and workshop details will be
+            added as they are documented.
+        </p>
+    </div>
+
+    <h3 style="margin:40px 0 18px;">Extracurricular Interests</h3>
+
+    <div class="interests reveal">
+        <span class="interest">🏸 Badminton</span>
+        <span class="interest">🏏 Cricket</span>
+        <span class="interest">🤖 Robotics</span>
+        <span class="interest">🏊 Swimming</span>
+    </div>
+
+    <h3 style="margin:40px 0 18px;">Engineering Interests</h3>
+
+    <div class="interests reveal">
+        <span class="interest">Robotics</span>
+        <span class="interest">Embedded Systems</span>
+        <span class="interest">Electronics</span>
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+    <div class="section-label">07 / CONTACT</div>
+    <div class="contact-box reveal">
+
+        <h2 class="section-title">Let's Connect.</h2>
+
+        <p>
+            Interested in engineering, robotics and technology?
+            Feel free to connect with me.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:vrushabhendramm@gmail.com"
+               class="btn btn-primary">
+               Email Me ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/vrushabhendra-menasinkai-4534a3416/"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn-outline">
+               LinkedIn ↗
+            </a>
+
+        </div>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>© <span id="year"></span> Vrushabhendra. Built with curiosity and a passion for engineering.</p>
+</div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
