@@ -4,250 +4,444 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Biomimetic Butterfly Robot | Vrushabhendra</title>
 
+<meta name="description" content="Explore my Biomimetic Butterfly Robot engineering project involving ESP32, robotics, embedded systems, mechanical design and biomimicry.">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-    font-family:Arial,sans-serif;
-    background:#07111f;
-    color:#eaf4ff;
-    line-height:1.7;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-header{
-    padding:22px 8%;
-    border-bottom:1px solid #18344d;
+html {
+    scroll-behavior: smooth;
 }
 
-a{color:#43d9ff;text-decoration:none}
-
-nav{
-    display:flex;
-    justify-content:space-between;
-    gap:15px;
-    flex-wrap:wrap;
+body {
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: #eaf4ff;
+    line-height: 1.7;
 }
 
-.hero{
-    padding:85px 8%;
-    background:radial-gradient(circle at 80% 20%,#123d5d,#07111f 60%);
+a {
+    color: #43d9ff;
+    text-decoration: none;
 }
 
-.tag{
-    color:#43d9ff;
-    letter-spacing:3px;
-    font-size:12px;
+header {
+    padding: 22px 8%;
+    border-bottom: 1px solid #18344d;
+    background: #07111f;
 }
 
-h1{
-    font-size:clamp(38px,7vw,68px);
-    line-height:1.1;
-    margin:20px 0;
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-h2{
-    font-size:28px;
-    margin-bottom:18px;
-    color:#43d9ff;
+nav strong {
+    letter-spacing: 1px;
 }
 
-p{color:#b8c9dc}
-
-section{
-    padding:55px 8%;
-    border-bottom:1px solid #18344d;
+.hero {
+    padding: 90px 8%;
+    background: radial-gradient(
+        circle at 80% 20%,
+        #123d5d,
+        #07111f 60%
+    );
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:18px;
-    margin-top:25px;
+.tagline {
+    color: #43d9ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-.card{
-    background:#0c1c2d;
-    border:1px solid #1d3b55;
-    border-radius:14px;
-    padding:23px;
-    transition:transform .3s,border-color .3s;
+h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.1;
+    margin: 20px 0;
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    border-color:#43d9ff;
+.hero p {
+    max-width: 700px;
 }
 
-.card h3{
-    margin-bottom:10px;
-    color:#fff;
+h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+    color: #43d9ff;
 }
 
-.status{
-    display:inline-block;
-    padding:7px 13px;
-    border-radius:30px;
-    background:#163b32;
-    color:#7fffc2;
-    margin-top:22px;
-    font-size:13px;
+p {
+    color: #b8c9dc;
 }
 
-ul{
-    padding-left:20px;
-    color:#b8c9dc;
+section {
+    padding: 60px 8%;
+    border-bottom: 1px solid #18344d;
 }
 
-li{margin:8px 0}
-
-footer{
-    text-align:center;
-    padding:30px;
-    color:#8da8c0;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 18px;
+    margin-top: 25px;
 }
 
-.btn{
-    display:inline-block;
-    margin-top:20px;
-    padding:12px 20px;
-    background:#43d9ff;
-    color:#07111f;
-    border-radius:8px;
-    font-weight:bold;
-    transition:background .3s,transform .3s;
+.card {
+    background: #0c1c2d;
+    border: 1px solid #1d3b55;
+    border-radius: 14px;
+    padding: 23px;
+    transition: 0.3s;
 }
 
-.btn:hover{
-    background:#8beaff;
-    transform:translateY(-2px);
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #43d9ff;
 }
 
-.btn.secondary{
-    background:transparent;
-    border:1px solid #43d9ff;
-    color:#43d9ff;
+.card h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
 }
 
-.btn.secondary:hover{
-    background:#123d5d;
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #163b32;
+    color: #7fffc2;
+    margin-top: 22px;
+    font-size: 13px;
 }
 
-.doc-card{
-    background:linear-gradient(145deg,#102b43,#0c1c2d);
-    border:1px solid #286080;
-    border-radius:16px;
-    padding:28px;
+ul {
+    padding-left: 20px;
+    color: #b8c9dc;
 }
 
-.doc-label{
-    color:#43d9ff;
-    font-size:12px;
-    letter-spacing:2px;
-    margin-bottom:12px;
+li {
+    margin: 8px 0;
 }
 
-footer a{color:#43d9ff}
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
 
-@media(max-width:600px){
-    .hero{padding:65px 7%}
-    section{padding:45px 7%}
-    h2{font-size:24px}
+.tags span {
+    background: #102b43;
+    color: #43d9ff;
+    border: 1px solid #24506b;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #43d9ff;
+    color: #07111f;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #8beaff;
+    transform: translateY(-3px);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #43d9ff;
+    color: #43d9ff;
+}
+
+.btn.secondary:hover {
+    background: #123d5d;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.doc-card {
+    background: linear-gradient(
+        145deg,
+        #102b43,
+        #0c1c2d
+    );
+    border: 1px solid #286080;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 20px;
+}
+
+.doc-label {
+    color: #43d9ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.doc-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.doc-card .btn {
+    margin-top: 20px;
+    margin-right: 8px;
+}
+
+.gallery-placeholder {
+    background: #0c1c2d;
+    border: 1px dashed #286080;
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.gallery-placeholder p {
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 8%;
+    color: #8da8c0;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #43d9ff;
+}
+
+.back-link {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 65px 7%;
+    }
+
+    section {
+        padding: 45px 7%;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
 <nav>
 <strong>VRUSHABENDRA | ENGINEERING</strong>
-<a href="index.html">← Back to Portfolio</a>
+
+<a class="back-link" href="index.html">
+← Back to Portfolio
+</a>
 </nav>
 </header>
 
+
+<!-- HERO SECTION -->
+
 <div class="hero">
-<div class="tag">BIOMIMICRY • ROBOTICS • EMBEDDED SYSTEMS</div>
 
-<h1>Biomimetic<br>Butterfly Robot 🦋</h1>
-
-<p>
-An engineering project inspired by the natural flying motion of butterflies,
-combining mechanical design, electronics and wireless control.
-</p>
-
-<span class="status">● PROJECT IN PROGRESS</span>
+<div class="tagline">
+BIOMIMICRY • ROBOTICS • EMBEDDED SYSTEMS
 </div>
 
+<h1>
+Biomimetic<br>
+Butterfly Robot 🦋
+</h1>
+
+<p>
+An engineering project inspired by the natural flying
+motion of butterflies, combining mechanical design,
+electronics and wireless control.
+</p>
+
+<span class="status">
+● PROJECT IN PROGRESS
+</span>
+
+<!-- TOP GITHUB BUTTONS -->
+
+<div class="hero-buttons">
+
+<a class="btn"
+href="https://github.com/R-div-Engg-Exploration-2026-27-Odd/Repo-5"
+target="_blank"
+rel="noopener noreferrer">
+View on GitHub ↗
+</a>
+
+<a class="btn secondary"
+href="https://github.com/R-div-Engg-Exploration-2026-27-Odd/Repo-5/wiki"
+target="_blank"
+rel="noopener noreferrer">
+Read Documentation ↗
+</a>
+
+</div>
+
+</div>
+
+
+<!-- 01 PROJECT OVERVIEW -->
+
 <section>
+
 <h2>01 / Project Overview</h2>
 
 <p>
-The Biomimetic Butterfly Robot is a college project that explores how
-biological wing movement can inspire a lightweight robotic system.
-The project aims to develop synchronized flapping wings controlled
-through an ESP32-based wireless interface.
+The Biomimetic Butterfly Robot is a college project
+that explores how biological wing movement can inspire
+a lightweight robotic system.
+
+The project aims to develop synchronized flapping
+wings controlled through an ESP32-based wireless
+interface.
 </p>
+
 </section>
 
+
+<!-- 02 OBJECTIVES -->
+
 <section>
+
 <h2>02 / Project Objectives</h2>
 
 <div class="grid">
 
 <div class="card">
 <h3>Biomimicry</h3>
-<p>Explore butterfly wing movement and apply biological inspiration to robotics.</p>
+<p>
+Explore butterfly wing movement and apply biological
+inspiration to robotics.
+</p>
 </div>
 
 <div class="card">
 <h3>Embedded Control</h3>
-<p>Use an ESP32 microcontroller for wireless control and servo coordination.</p>
+<p>
+Use an ESP32 microcontroller for wireless control
+and servo coordination.
+</p>
 </div>
 
 <div class="card">
 <h3>Mechanical Design</h3>
-<p>Explore lightweight structures and wing mechanisms.</p>
+<p>
+Explore lightweight structures and wing mechanisms.
+</p>
 </div>
 
 <div class="card">
 <h3>Wireless Interface</h3>
-<p>Develop a mobile-friendly web dashboard for controlling wing movement.</p>
+<p>
+Develop a mobile-friendly web dashboard for
+controlling wing movement.
+</p>
 </div>
 
 </div>
+
 </section>
 
+
+<!-- 03 ELECTRONICS -->
+
 <section>
+
 <h2>03 / Electronics</h2>
 
 <div class="grid">
 
 <div class="card">
 <h3>ESP32 DevKit V1</h3>
-<p>Main microcontroller for processing commands and wireless communication.</p>
+<p>
+Main microcontroller for processing commands
+and wireless communication.
+</p>
 </div>
 
 <div class="card">
 <h3>2 × MG90S Servos</h3>
-<p>Planned synchronized actuation of the two wings.</p>
+<p>
+Planned synchronized actuation of the two wings.
+</p>
 </div>
 
 <div class="card">
 <h3>Rechargeable Battery</h3>
-<p>Portable power system under development.</p>
+<p>
+Portable power system under development.
+</p>
 </div>
 
 <div class="card">
 <h3>Wi-Fi Dashboard</h3>
-<p>Mobile browser-based control interface.</p>
+<p>
+Mobile browser-based control interface.
+</p>
 </div>
 
 </div>
+
 </section>
 
+
+<!-- 04 MECHANICAL DESIGN -->
+
 <section>
+
 <h2>04 / Mechanical Design</h2>
 
 <ul>
@@ -257,32 +451,49 @@ through an ESP32-based wireless interface.
 <li>Wing movement: synchronized flapping concept.</li>
 <li>Mechanical structure and linkage are under development.</li>
 </ul>
+
 </section>
 
+
+<!-- 05 WORKING CONCEPT -->
+
 <section>
+
 <h2>05 / Working Concept</h2>
 
 <div class="grid">
 
 <div class="card">
 <h3>01. User Input</h3>
-<p>A mobile dashboard sends a control command.</p>
+<p>
+A mobile dashboard sends a control command.
+</p>
 </div>
 
 <div class="card">
 <h3>02. ESP32 Processing</h3>
-<p>The microcontroller processes the command and generates coordinated servo movement.</p>
+<p>
+The microcontroller processes the command
+and generates coordinated servo movement.
+</p>
 </div>
 
 <div class="card">
 <h3>03. Wing Actuation</h3>
-<p>Two servos are intended to move the wings together.</p>
+<p>
+Two servos are intended to move the wings together.
+</p>
 </div>
 
 </div>
+
 </section>
 
+
+<!-- 06 DEVELOPMENT PROGRESS -->
+
 <section>
+
 <h2>06 / Development Progress</h2>
 
 <ul>
@@ -292,29 +503,39 @@ through an ESP32-based wireless interface.
 <li>Mobile Wi-Fi dashboard — under development.</li>
 <li>Mechanical prototyping and testing — pending.</li>
 </ul>
+
 </section>
 
+
+<!-- 07 DOCUMENTATION CONTRIBUTION -->
+
 <section>
+
 <h2>07 / My Documentation Contribution</h2>
 
 <div class="doc-card">
 
-<div class="doc-label">INDIVIDUAL CONTRIBUTION</div>
+<div class="doc-label">
+INDIVIDUAL CONTRIBUTION
+</div>
 
-<h3 style="font-size:23px;margin-bottom:12px;color:#fff;">
+<h3>
 Project Documentation & Technical Wiki
 </h3>
 
 <p>
 I prepared the Butterfly Robot project documentation,
-which is published in the GitHub Wiki of our college project repository.
-The Wiki serves as a record of the project's engineering concepts,
-development process and technical work.
+which is published in the GitHub Wiki of our college
+project repository.
+
+The Wiki serves as a record of the project's engineering
+concepts, development process and technical work.
 </p>
 
-<a class="btn" 
+<a class="btn"
 href="https://github.com/R-div-Engg-Exploration-2026-27-Odd/Repo-5/wiki"
-target="_blank" rel="noopener noreferrer">
+target="_blank"
+rel="noopener noreferrer">
 Read My Project Documentation ↗
 </a>
 
@@ -324,76 +545,128 @@ Read My Project Documentation ↗
 
 <div class="card">
 <h3>Documentation</h3>
-<p>Prepared project documentation and organized technical information in the GitHub Wiki.</p>
+<p>
+Prepared project documentation and organized
+technical information in the GitHub Wiki.
+</p>
 </div>
 
 <div class="card">
 <h3>Engineering Learning</h3>
-<p>Exploring biomimicry, embedded systems, mechanical design and robotics.</p>
+<p>
+Exploring biomimicry, embedded systems,
+mechanical design and robotics.
+</p>
 </div>
 
 <div class="card">
 <h3>Team Project</h3>
-<p>Contributing to a collaborative college engineering project.</p>
+<p>
+Contributing to a collaborative college
+engineering project.
+</p>
 </div>
 
 </div>
+
 </section>
 
+
+<!-- 08 GITHUB REPOSITORY -->
+
 <section>
+
 <h2>08 / Project Repository</h2>
 
 <div class="doc-card">
 
-<div class="doc-label">COLLEGE GITHUB REPOSITORY</div>
+<div class="doc-label">
+COLLEGE GITHUB REPOSITORY
+</div>
 
-<h3 style="font-size:23px;margin-bottom:12px;color:#fff;">
+<h3>
 Explore the Project Source
 </h3>
 
 <p>
 The project is hosted in our college GitHub organization.
-Visit the repository and its Wiki to explore the project work
-and documentation.
+Visit the repository and its Wiki to explore the project
+work and documentation.
 </p>
 
 <a class="btn"
 href="https://github.com/R-div-Engg-Exploration-2026-27-Odd/Repo-5"
-target="_blank" rel="noopener noreferrer">
+target="_blank"
+rel="noopener noreferrer">
 View GitHub Repository ↗
 </a>
 
 <a class="btn secondary"
 href="https://github.com/R-div-Engg-Exploration-2026-27-Odd/Repo-5/wiki"
-target="_blank" rel="noopener noreferrer">
+target="_blank"
+rel="noopener noreferrer">
 Open Project Wiki ↗
 </a>
 
 </div>
+
 </section>
 
+
+<!-- 09 LEARNING OUTCOMES -->
+
 <section>
+
 <h2>09 / Learning Outcomes</h2>
 
 <p>
-This project provides an opportunity to explore embedded programming,
-servo control, wireless communication, mechanical prototyping
-and interdisciplinary engineering.
+This project provides an opportunity to explore
+embedded programming, servo control, wireless
+communication, mechanical prototyping and
+interdisciplinary engineering.
 </p>
+
 </section>
+
+
+<!-- 10 PROJECT GALLERY -->
 
 <section>
+
 <h2>10 / Project Gallery</h2>
 
+<div class="gallery-placeholder">
+
+<h3>Project Images Coming Soon 🦋</h3>
+
 <p>
-Photos, circuit diagrams, prototype videos and development updates
-will be added here as the project progresses.
+Photos, circuit diagrams, prototype videos and
+development updates will be added here as the
+project progresses.
 </p>
+
+</div>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
-<p>Designed by Vrushabhendra | Electronics & Communication Engineering</p>
-<p><a href="index.html">Return to Main Portfolio</a></p>
+
+<p>
+Designed by Vrushabhendra |
+Electronics & Communication Engineering
+</p>
+
+<p>
+<a href="index.html">Return to Main Portfolio</a>
+</p>
+
+<p style="font-size:12px;margin-top:12px;">
+© 2026 Vrushabhendra. All rights reserved.
+</p>
+
 </footer>
 
 </body>
